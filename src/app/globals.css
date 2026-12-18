@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10295d;
+  --color-navy-2: #173b78;
+  --color-orange: #f47b20;
+  --color-orange-soft: #fff2e8;
+  --color-ink: #14233f;
+  --color-muted: #69778c;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f6fa;
+  --color-line: #e2e8f0;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(16 41 93 / 0.04), 0 12px 32px -12px rgb(16 41 93 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(16 41 93 / 0.05), 0 24px 48px -20px rgb(16 41 93 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset agar judul tidak tertutup navbar sticky. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Target sentuh minimal yang nyaman di layar kecil. */
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--color-orange);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 0.8125rem 1.5rem;
+    line-height: 1.2;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-orange);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgb(244 123 32 / 0.9);
+  }
+
+  .btn-primary:hover {
+    background-color: #e06d15;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 30px -12px rgb(244 123 32 / 0.95);
+  }
+
+  .btn-navy {
+    background-color: var(--color-navy);
+    color: #fff;
+  }
+
+  .btn-navy:hover {
+    background-color: var(--color-navy-2);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-line);
+    background-color: #fff;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-navy);
+    background-color: var(--color-surface-2);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .card {
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-ink);
+    margin-bottom: 0.4375rem;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-line);
+    background-color: #fff;
+    padding: 0.75rem 0.9375rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: #94a1b5;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-orange);
+    box-shadow: 0 0 0 4px rgb(244 123 32 / 0.14);
+  }
+
+  .field-error {
+    border-color: #d92d20;
+  }
+
+  .field-error:focus {
+    border-color: #d92d20;
+    box-shadow: 0 0 0 4px rgb(217 45 32 / 0.12);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /**
+   * Animasi masuk saat elemen terlihat.
+   * Konten SELALU terlihat (opacity 1) agar tidak bergantung pada JavaScript.
+   * Kelas .is-visible hanya memicu animasi ringan saat elemen masuk viewport.
+   */
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal.is-visible {
+    animation: reveal-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes reveal-rise {
+    from {
+      opacity: 0.15;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .motion-safe-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -80;
+    }
+  }
+
+  .route-dash {
+    stroke-dasharray: 8 8;
+    animation: dash 3s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal.is-visible {
+    animation: none;
+  }
+
+  .motion-safe-float,
+  .route-dash {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
